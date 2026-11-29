@@ -52,8 +52,8 @@ class ApiClient:
             raise ApiError(f"{url} ran into an issue")
 
         #some apis will return an error wrapped in a 200 code
-        if isinstance(response, dict) and str(response.get("status", "")).startswith(("4", "5")):
-            raise ApiError(f"{url} returned {response.get('status')}")
+        # if isinstance(response, dict) and str(response.get("status", "")).startswith(("4", "5")):
+        #     raise ApiError(f"{url} returned {response.get('status')}")
 
         return response
 

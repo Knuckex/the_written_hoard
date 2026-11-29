@@ -15,6 +15,7 @@ from .services.apis.helpers.open_library import *
 from .services.visualisation.open_library import *
 
 from .services.apis.helpers.poetrydb import *
+from .services.visualisation.poetrydb import *
 
 root_bp = Blueprint("root", __name__)
 
@@ -36,18 +37,19 @@ def create_open_library_api_page():
     return render_template(
         "open_library_api.html",
         response=api_response,
-        author_name=author_name,
-        pie_chart=chart_data
+        title=author_name,
+        chart=chart_data
         )
 
 @root_bp.route("/api/poetrydb")
 def create_poetrydb_api_page():
 
     response_list = None
+    poem_count_chart = None
     
     try:
         api_response_1 = search_poets("Emily Dickinson")
-        api_response_2 = search_poets("Samuel Taylor Coleridge")
+        api_response_2 = search_poets("Adam Lindsay Gordon")
         api_response_3 = search_poets("William Wordsworth")
         response_list = [api_response_1, api_response_2, api_response_3]
 
@@ -56,11 +58,19 @@ def create_poetrydb_api_page():
 
     if response_list is not None:
         merged_responses = append_poet_data(response_list)
+        if merged_responses is not None:
+            poem_count_chart = create_bar_chart(merged_responses)
 
+        if poem_count_chart is not None:
+            buf = io.BytesIO()
+            poem_count_chart.savefig(buf, format="png")
+            poem_count_chart = base64.b64encode(buf.getvalue()).decode("ascii")
 
         return render_template(
             "poetrydb_api.html",
-            response=merged_responses
+            response=merged_responses,
+            title="Open Library",
+            chart = poem_count_chart
         )
     else:
         return render_template(

@@ -14,7 +14,6 @@ def search_poets(poet: str):
     poet_data = df[["name",
                       "born",
                       "died",
-                      "nationality",
                       "poem_count"]]
 
     return poet_data
@@ -36,6 +35,7 @@ def append_poet_data(poet_data: list):
             return poet_data[0]
         if len(poet_data) > 1:
             combined_data = pd.concat(poet_data)
+            return combined_data
         else:
             raise IndexError
     except IndexError:
