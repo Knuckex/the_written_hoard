@@ -17,6 +17,9 @@ from .services.visualisation.open_library import *
 from .services.apis.helpers.poetrydb import *
 from .services.visualisation.poetrydb import *
 
+from .services.apis.helpers.omdb import *
+from .services.visualisation.omdb import *
+
 root_bp = Blueprint("root", __name__)
 
 @root_bp.route("/")
@@ -76,6 +79,24 @@ def create_poetrydb_api_page():
         return render_template(
             "poetrydb_api.html"
             )
+
+
+@root_bp.route("/api/omdb")
+def create_omdb_api_page():
+    api_response = create_film_chart_data("Batman")
+    author_name = "Batman Films"
+    ratings_bar_chart = create_rating_comparison(api_response)
+
+    buf = io.BytesIO()
+    ratings_bar_chart.savefig(buf, format="png")
+    chart_data = base64.b64encode(buf.getvalue()).decode("ascii")
+
+    return render_template(
+        "open_library_api.html",
+        response=api_response,
+        title=author_name,
+        chart=chart_data
+        )
 
 
 @root_bp.route("/hello/")

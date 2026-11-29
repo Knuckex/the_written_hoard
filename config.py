@@ -16,4 +16,6 @@ class Config:
     POETRYDB_BASE_URL = os.getenv("POETRYDB_BASE_URL")
     POETRYDB_TITLE_SEARCH = os.getenv("POETRYDB_TITLE_SEARCH")
     POETRYDB_AUTHOR_SEARCH = os.getenv("POETRYDB_AUTHOR_SEARCH")
-        
+
+    OMDB_API_KEY = os.getenv("OMDB_API_KEY")
+    OMDB_BASE_URL = os.getenv("OMDB_BASE_URL")

@@ -37,7 +37,11 @@ class ApiClient:
     def get_json(self, path, params=None):
         """Send a GET request and return JSON response"""
 
-        url = f"{self.base_url}/{path.lstrip("/")}"
+        #some api calls just need the base url + query params
+        if path is not None:
+            url = f"{self.base_url}/{path.lstrip("/")}"
+        else:
+            url = f"{self.base_url}/"
 
         try:
             response = self.session.get(url, params=params, timeout=self.timeout)

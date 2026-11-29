@@ -9,6 +9,7 @@ def create_app():
     app.register_blueprint(root_bp)
     app.config.from_object("config.Config")
 
+    #open library asks that we include a user-agent for id
     app.extensions["open_library_api"] = ApiClient(
         app.config["OPEN_LIBRARY_BASE_URL"],
         headers={"User-Agent": "bfmlvl6cw1"}
@@ -16,6 +17,10 @@ def create_app():
 
     app.extensions["poetrydb_api"] = ApiClient(
         app.config["POETRYDB_BASE_URL"]
+    )
+
+    app.extensions["omdb_api"] = ApiClient(
+        app.config["OMDB_BASE_URL"]
     )
 
     return app
