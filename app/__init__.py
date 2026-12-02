@@ -23,4 +23,8 @@ def create_app():
         app.config["OMDB_BASE_URL"]
     )
 
+    app.extensions["itunes_api"] = ApiClient(
+        app.config["ITUNES_BASE_URL"]
+    )
+
     return app

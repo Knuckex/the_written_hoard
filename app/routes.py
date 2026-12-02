@@ -20,6 +20,8 @@ from .services.visualisation.poetrydb import *
 from .services.apis.helpers.omdb import *
 from .services.visualisation.omdb import *
 
+from .services.apis.helpers.itunes import *
+
 root_bp = Blueprint("root", __name__)
 
 @root_bp.route("/")
@@ -27,7 +29,7 @@ def home_page():
     return render_template("home.html")
 
 
-@root_bp.route("/api")
+@root_bp.route("/api/open_library")
 def create_open_library_api_page():
     api_response = search_authors("Clive Cussler")
     author_name = "Clive Cussler"
@@ -99,11 +101,28 @@ def create_omdb_api_page():
         )
 
 
-@root_bp.route("/hello/")
-@root_bp.route("/hello/<name>")
-def hello_there(name = None):
+@root_bp.route("/api/itunes")
+def create_itunes_api_page():
+    api_response = search_podcasts("Eric Trexler")
+    author_name = "Trex"
+
+    if api_response is not None:
+        total_appearances, unique_podcast_count = find_podcast_appearances(api_response) 
+        body_text = f"{author_name}, has appeared on {total_appearances} podcast \
+            episodes across {unique_podcast_count} different podcasts"
+
+    else:
+        body_text = f"There have been no appearances by {author_name} on podcasts \
+            according to Apple"
+    #ratings_bar_chart = create_rating_comparison(api_response)
+
+    # buf = io.BytesIO()
+    # ratings_bar_chart.savefig(buf, format="png")
+    # chart_data = base64.b64encode(buf.getvalue()).decode("ascii")
+
     return render_template(
-        "hello_there.html",
-        name=name,
-        date=datetime.now()
-    )
+        "open_library_api.html",
+        response=api_response,
+        title=author_name,
+        body=body_text
+        )

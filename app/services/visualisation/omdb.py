@@ -7,6 +7,7 @@ from matplotlib.figure import Figure
 
 def create_rating_comparison(films: pd.DataFrame) -> Figure:
 
+    #TODO order ratings 
     x = films["Title"]
     y = films["imdbRating"]
 

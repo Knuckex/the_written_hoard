@@ -19,3 +19,6 @@ class Config:
 
     OMDB_API_KEY = os.getenv("OMDB_API_KEY")
     OMDB_BASE_URL = os.getenv("OMDB_BASE_URL")
+
+    ITUNES_BASE_URL = os.getenv("ITUNES_BASE_URL")
+    ITUNES_SEARCH = os.getenv("ITUNES_SEARCH")
