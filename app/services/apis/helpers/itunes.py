@@ -20,7 +20,7 @@ def search_podcasts(search_term: str) -> pd.DataFrame | None:
     if result_count == 0:
         return None
     
-    results = pd.json_normalize(data)
+    results = pd.json_normalize(data["results"])
     results = results[["collectionName", "trackName", "trackViewUrl"]]
     
     return results

@@ -121,8 +121,7 @@ def create_itunes_api_page():
     # chart_data = base64.b64encode(buf.getvalue()).decode("ascii")
 
     return render_template(
-        "open_library_api.html",
-        response=api_response,
+        "itunes_api.html",
         title=author_name,
         body=body_text
         )
