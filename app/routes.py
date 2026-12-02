@@ -10,25 +10,25 @@ from flask import render_template
 from matplotlib.figure import Figure
 
 from .services.apis.ApiClient import *
-
 from .services.apis.helpers.open_library import *
-from .services.visualisation.open_library import *
-
 from .services.apis.helpers.poetrydb import *
-from .services.visualisation.poetrydb import *
-
 from .services.apis.helpers.omdb import *
-from .services.visualisation.omdb import *
-
 from .services.apis.helpers.itunes import *
 
+from .services.visualisation.open_library import *
+from .services.visualisation.poetrydb import *
+from .services.visualisation.omdb import *
+
+
 root_bp = Blueprint("root", __name__)
+
 
 @root_bp.route("/")
 def home_page():
     return render_template("home.html")
 
 
+#region open library
 @root_bp.route("/api/open_library")
 def create_open_library_api_page():
     api_response = search_authors("Clive Cussler")
@@ -45,7 +45,10 @@ def create_open_library_api_page():
         title=author_name,
         chart=chart_data
         )
+#endregion
 
+
+#region poetryDB
 @root_bp.route("/api/poetrydb")
 def create_poetrydb_api_page():
 
@@ -81,8 +84,10 @@ def create_poetrydb_api_page():
         return render_template(
             "poetrydb_api.html"
             )
+#endregion
 
 
+#region OMDB
 @root_bp.route("/api/omdb")
 def create_omdb_api_page():
     api_response = create_film_chart_data("Batman")
@@ -99,8 +104,10 @@ def create_omdb_api_page():
         title=author_name,
         chart=chart_data
         )
+#endregion
 
 
+#region Itunes
 @root_bp.route("/api/itunes")
 def create_itunes_api_page():
     api_response = search_podcasts("Eric Trexler")
@@ -110,18 +117,13 @@ def create_itunes_api_page():
         total_appearances, unique_podcast_count = find_podcast_appearances(api_response) 
         body_text = f"{author_name}, has appeared on {total_appearances} podcast \
             episodes across {unique_podcast_count} different podcasts"
-
     else:
         body_text = f"There have been no appearances by {author_name} on podcasts \
             according to Apple"
-    #ratings_bar_chart = create_rating_comparison(api_response)
-
-    # buf = io.BytesIO()
-    # ratings_bar_chart.savefig(buf, format="png")
-    # chart_data = base64.b64encode(buf.getvalue()).decode("ascii")
 
     return render_template(
         "itunes_api.html",
         title=author_name,
         body=body_text
         )
+#endregion
