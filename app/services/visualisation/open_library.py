@@ -5,7 +5,7 @@ import numpy as np
 
 from matplotlib.figure import Figure
 
-def create_author_pie_chart(author_data: pd.DataFrame):
+def create_author_pie_chart(author_data: pd.DataFrame) -> Figure:
     """Input a dataframe and return a pie chart as a Figure type"""
 
     # We need to pull out the first value specifically from each column. 

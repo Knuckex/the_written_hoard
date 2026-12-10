@@ -1,0 +1,10 @@
+{% extends "master.html" %}
+
+{% block content %}
+    <section id="main" class="body-content">
+        Henlo {{ response }}
+        <h3>{{ title }}</h3>
+        <img src="data:image/png;base64,{{ chart }}" 
+            alt="Author ratings breakdown as a chart"/>
+    </section>
+{% endblock %}

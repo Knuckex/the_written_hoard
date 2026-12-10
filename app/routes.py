@@ -99,7 +99,7 @@ def create_omdb_api_page():
     chart_data = base64.b64encode(buf.getvalue()).decode("ascii")
 
     return render_template(
-        "open_library_api.html",
+        "omdb_api.html",
         response=api_response,
         title=author_name,
         chart=chart_data

@@ -6,8 +6,9 @@ import numpy as np
 from matplotlib.figure import Figure
 
 def create_rating_comparison(films: pd.DataFrame) -> Figure:
+    """input films dataframe, return a bar chart figure"""
 
-
+    #films comes in sorted by year, ascending
     top_5 = films.tail(5)
     
     x = top_5["Title"]

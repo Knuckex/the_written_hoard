@@ -5,7 +5,7 @@ import numpy as np
 
 from matplotlib.figure import Figure
 
-def create_bar_chart(poet_data: pd.DataFrame):
+def create_bar_chart(poet_data: pd.DataFrame) -> Figure:
     """Input a dataframe and return a bar chart"""
 
     x = poet_data["name"]
