@@ -7,6 +7,7 @@ load_dotenv()
 class Config:
     FLASK_APP = os.getenv("FLASK_APP", "run.py")
     FLASK_DEBUG = os.getenv("FLASK_DEBUG", "1")
+    SECRET_KEY = os.getenv("SECRET_KEY")
 
     OPEN_LIBRARY_BASE_URL = os.getenv("OPEN_LIBRARY_BASE_URL")
     OPEN_LIBRARY_GENERAL_SEARCH_URL = os.getenv("OPEN_LIBRARY_GENERAL_SEARCH_URL")

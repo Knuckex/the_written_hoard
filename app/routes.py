@@ -19,6 +19,8 @@ from .services.visualisation.open_library import *
 from .services.visualisation.poetrydb import *
 from .services.visualisation.omdb import *
 
+from .forms.ItunesForm import ItunesForm
+
 
 root_bp = Blueprint("root", __name__)
 
@@ -108,22 +110,42 @@ def create_omdb_api_page():
 
 
 #region Itunes
-@root_bp.route("/api/itunes")
+@root_bp.route("/api/itunes", methods=["GET", "POST"])
 def create_itunes_api_page():
-    api_response = search_podcasts("Eric Trexler")
-    author_name = "Trex"
+    
+    form = ItunesForm()
+    form_error = ""
+    body_text = "Nobody searched for yet"
+    hide_chart = True
 
-    if api_response is not None:
-        total_appearances, unique_podcast_count = find_podcast_appearances(api_response) 
-        body_text = f"{author_name}, has appeared on {total_appearances} podcast \
-            episodes across {unique_podcast_count} different podcasts"
+    if form.validate_on_submit:
+        name = form.name.data
+
+        if name is not None:
+            api_response = search_podcasts(name)
+            author_name = name
+
+            if api_response is not None:
+                total_appearances, unique_podcast_count = find_podcast_appearances(api_response) 
+                body_text = f"{author_name}, has appeared on {total_appearances} podcast \
+                    episodes across {unique_podcast_count} different podcasts"
+                hide_chart = False
+            else:
+                body_text = f"There have been no appearances by {author_name} on podcasts \
+                    according to Apple"
+
+        else:
+            form_error = "Please enter a name"
     else:
-        body_text = f"There have been no appearances by {author_name} on podcasts \
-            according to Apple"
+        form_error = "Not a valid entry"
 
+    
     return render_template(
-        "itunes_api.html",
-        title=author_name,
-        body=body_text
-        )
+            "itunes_api.html",
+            title="Itunes API Search",
+            form=form,
+            form_error=form_error,
+            body=body_text,
+            hide_chart=hide_chart
+            )
 #endregion

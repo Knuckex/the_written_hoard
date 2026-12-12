@@ -17,7 +17,6 @@ The Written Hoard is proof of concept website designed to assist users within th
 
 ## Tech Stack 
 
----
 - Language: Python
 - Framework: Flask
 - Frontend: HTML + CSS
