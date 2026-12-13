@@ -114,8 +114,9 @@ def create_omdb_api_page():
 def create_itunes_api_page():
     
     form = ItunesForm()
+    name = ""
     form_error = ""
-    body_text = "Nobody searched for yet"
+    body_text = ""
     hide_chart = True
 
     if form.validate_on_submit:
@@ -134,8 +135,6 @@ def create_itunes_api_page():
                 body_text = f"There have been no appearances by {author_name} on podcasts \
                     according to Apple"
 
-        else:
-            form_error = "Please enter a name"
     else:
         form_error = "Not a valid entry"
 
