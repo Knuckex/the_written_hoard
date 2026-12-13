@@ -10,17 +10,19 @@ from flask import render_template
 from matplotlib.figure import Figure
 
 from .services.apis.ApiClient import *
+from .services.apis.helpers.itunes import *
+from .services.apis.helpers.omdb import *
 from .services.apis.helpers.open_library import *
 from .services.apis.helpers.poetrydb import *
-from .services.apis.helpers.omdb import *
-from .services.apis.helpers.itunes import *
 
+from .services.visualisation.omdb import *
 from .services.visualisation.open_library import *
 from .services.visualisation.poetrydb import *
-from .services.visualisation.omdb import *
 
 from .forms.ItunesForm import ItunesForm
-
+from .forms.OmdbForm import OmdbForm
+from .forms.OpenLibraryForm import OpenLibraryForm
+from .forms.PoetryDbForm import PoetryDbForm
 
 root_bp = Blueprint("root", __name__)
 
@@ -90,21 +92,39 @@ def create_poetrydb_api_page():
 
 
 #region OMDB
-@root_bp.route("/api/omdb")
+@root_bp.route("/api/omdb", methods=["GET", "POST"])
 def create_omdb_api_page():
-    api_response = create_film_chart_data("Batman")
-    author_name = "Batman Films"
-    ratings_bar_chart = create_rating_comparison(api_response)
 
-    buf = io.BytesIO()
-    ratings_bar_chart.savefig(buf, format="png")
-    chart_data = base64.b64encode(buf.getvalue()).decode("ascii")
+    form = OmdbForm()
+    form_error = ""
+    body_text = "Suggested search: Batman"
+    chart_data = None
+
+    if form.validate_on_submit:
+        search_term = form.film.data
+
+        if search_term is not None:
+            api_response = create_film_chart_data(search_term)
+
+            if api_response is not None:
+                ratings_bar_chart = create_rating_comparison(api_response)
+                buf = io.BytesIO()
+                ratings_bar_chart.savefig(buf, format="png")
+                chart_data = base64.b64encode(buf.getvalue()).decode("ascii")
+                
+                body_text = "Results found, showing top 5"
+            else:
+                body_text = f"No results returned for {search_term}"
+    else:
+        form_error = "Not a valid entry"
 
     return render_template(
         "omdb_api.html",
-        response=api_response,
-        title=author_name,
-        chart=chart_data
+        title="OMDB API Search",
+        form_error=form_error,
+        form=form,
+        chart=chart_data,
+        body=body_text
         )
 #endregion
 
@@ -116,8 +136,8 @@ def create_itunes_api_page():
     form = ItunesForm()
     name = ""
     form_error = ""
-    body_text = ""
-    hide_chart = True
+    body_text = "Suggested search: Eric Trexler"
+
 
     if form.validate_on_submit:
         name = form.name.data
@@ -134,7 +154,6 @@ def create_itunes_api_page():
             else:
                 body_text = f"There have been no appearances by {author_name} on podcasts \
                     according to Apple"
-
     else:
         form_error = "Not a valid entry"
 
@@ -145,6 +164,5 @@ def create_itunes_api_page():
             form=form,
             form_error=form_error,
             body=body_text,
-            hide_chart=hide_chart
             )
 #endregion
