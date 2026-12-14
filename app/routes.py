@@ -10,10 +10,10 @@ from flask import render_template
 from matplotlib.figure import Figure
 
 from .services.apis.ApiClient import *
-from .services.apis.helpers.itunes import *
-from .services.apis.helpers.omdb import *
-from .services.apis.helpers.open_library import *
-from .services.apis.helpers.poetrydb import *
+from .services.apis.itunes import *
+from .services.apis.omdb import *
+from .services.apis.open_library import *
+from .services.apis.poetrydb import *
 
 from .services.visualisation.omdb import *
 from .services.visualisation.open_library import *
@@ -106,15 +106,19 @@ def create_omdb_api_page():
         if search_term is not None:
             api_response = create_film_chart_data(search_term)
 
-            if api_response is not None:
+            if type(api_response) == pd.DataFrame:
                 ratings_bar_chart = create_rating_comparison(api_response)
                 buf = io.BytesIO()
                 ratings_bar_chart.savefig(buf, format="png")
                 chart_data = base64.b64encode(buf.getvalue()).decode("ascii")
-                
-                body_text = "Results found, showing top 5"
+                body_text = "Results found, showing top 5 by rating"
+
+            elif type(api_response) == str:
+                body_text = f"No results returned for {search_term}, we received \
+                    the following message {api_response}"
+
             else:
-                body_text = f"No results returned for {search_term}"
+                body_text = "No results returned"
     else:
         form_error = "Not a valid entry"
 
