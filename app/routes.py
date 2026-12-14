@@ -59,7 +59,10 @@ def create_poetrydb_api_page():
 
     form = PoetryDbForm()
     form_error = ""
-    body_text = "placeholder"
+    body_text = "Please enter 3 poets. Suggested search: Emily Dickinson, \
+            Adam Lindsay Gordon, William Wordsworth. \n\
+        For an incorrect search just change a letter, this api is just a \
+            simple path e.g. /author/Dickinson/info"
     response_list = list() 
     poem_count_chart = None
     merged_responses = None
@@ -74,6 +77,8 @@ def create_poetrydb_api_page():
                 #this will filter out blank fields
                 if field.data:
                     api_response = search_poets(field.data)
+                    if type(api_response) == str:
+                        raise ApiError(api_response)
                     response_list.append(api_response)
 
             if response_list:
@@ -109,7 +114,8 @@ def create_omdb_api_page():
 
     form = OmdbForm()
     form_error = ""
-    body_text = "Suggested search: Batman"
+    body_text = "Suggested search: Batman. \
+        For an incorrect search you can try Batmane."
     chart_data = None
 
     if form.validate_on_submit:

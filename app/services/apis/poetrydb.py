@@ -1,7 +1,7 @@
 from flask import current_app
 import pandas as pd
 
-def search_poets(poet: str):
+def search_poets(poet: str) -> pd.DataFrame | str:
     """Search poets by name, return details as a dataframe"""
 
     api = current_app.extensions["poetrydb_api"]
@@ -9,13 +9,17 @@ def search_poets(poet: str):
         f"{current_app.config["POETRYDB_AUTHOR_SEARCH"]}/{poet}/info"
     )
 
+    if "status" in data:
+        if data["status"] == "404":
+            return f"{poet} Not Found"
+
     df = pd.DataFrame(data)
 
     poet_data = df[["name",
                       "born",
                       "died",
                       "poem_count"]]
-
+    
     return poet_data
 
 def search_poem(title: str):
