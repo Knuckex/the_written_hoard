@@ -9,6 +9,9 @@ def search_poets(poet: str) -> pd.DataFrame | str:
         f"{current_app.config["POETRYDB_AUTHOR_SEARCH"]}/{poet}/info"
     )
 
+    #this api also returns an error wrapped in a 200 code, 
+    # should only really need a 404 error. I'll revisit and add server errors if
+    # I have time.
     if "status" in data:
         if data["status"] == "404":
             return f"{poet} Not Found"

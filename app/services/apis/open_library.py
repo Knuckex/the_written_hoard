@@ -1,7 +1,7 @@
 from flask import current_app 
 import pandas as pd
 
-def search_authors(author: str):
+def search_authors(author: str) -> pd.DataFrame | str:
     """Search authors, return author details as a dataframe"""
 
     api = current_app.extensions["open_library_api"]
@@ -10,6 +10,10 @@ def search_authors(author: str):
         {"q": author}
         )
 
+    if "numFound" in data:
+        if data["numFound"]  == 0:
+            return "No authors found"
+        
     #for the purposes of this coursework I am assuming the top result is correct
     data = pd.json_normalize(data["docs"][0])
 

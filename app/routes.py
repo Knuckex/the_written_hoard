@@ -34,20 +34,38 @@ def home_page():
 
 
 #region open library
-@root_bp.route("/api/open_library")
+@root_bp.route("/api/open_library", methods=["GET", "POST"])
 def create_open_library_api_page():
-    api_response = search_authors("Clive Cussler")
-    author_name = "Clive Cussler"
-    author_pie_chart = create_author_pie_chart(api_response)
 
-    buf = io.BytesIO()
-    author_pie_chart.savefig(buf, format="png")
-    chart_data = base64.b64encode(buf.getvalue()).decode("ascii")
+    form = OpenLibraryForm()
+    form_error = ""
+    chart_data = None
+    body_text = "Enter in the name of an author.\nSuggested search: Clive Cussler.\n\
+        Suggested failed search: Clyde Cussler"
+
+    try:
+        if form.validate_on_submit():
+            if form.book.data:
+                api_response = search_authors(form.book.data)
+                if type(api_response) == pd.DataFrame:
+                    author_pie_chart = create_author_pie_chart(api_response)
+                    
+                    buf = io.BytesIO()
+                    author_pie_chart.savefig(buf, format="png")
+                    plt.close
+                    chart_data = base64.b64encode(buf.getvalue()).decode("ascii")
+                else:
+                    raise ApiError(api_response)
+    except ApiError as e:
+        form_error = str(e)
+    
 
     return render_template(
         "open_library_api.html",
-        response=api_response,
-        title=author_name,
+        title="Open Library API",
+        body=body_text,
+        form=form,
+        form_error=form_error,
         chart=chart_data
         )
 #endregion

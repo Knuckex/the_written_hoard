@@ -1,9 +1,14 @@
 {% extends "master.html" %}
+{% from 'bootstrap4/form.html' import render_form %}
 
 {% block content %}
     <section id="main" class="body-content">
-        Henlo {{ response }}
         <h3>{{ title }}</h3>
+        <p>{{ body }}</p> 
+
+        <p class="bs-danger-text-emphasis"> {{ form_error }}</p>
+        <p>{{ render_form(form) }}</p> 
+
         <img src="data:image/png;base64,{{ chart }}" 
             alt="Author ratings breakdown as a chart"/>
     </section>

@@ -2,6 +2,7 @@ from flask import current_app
 import pandas as pd
 
 def search_podcasts(search_term: str) -> pd.DataFrame | None:
+    """input a search term, search episode titles and return data frame"""
 
     #Specifying the a podcastEpisode search gives the results 
     # most in line with expectations.
@@ -27,6 +28,7 @@ def search_podcasts(search_term: str) -> pd.DataFrame | None:
 
 
 def find_podcast_appearances(api_response: pd.DataFrame) -> tuple[int, int]:
+    """filter dataframe to get total count and a count of unique collection names"""
 
     #find the total number of podcast episodes they appeared on
     total_rows = len(api_response.index)
