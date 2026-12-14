@@ -27,7 +27,7 @@ def search_poem(title: str):
     )
 
 
-def append_poet_data(poet_data: list):
+def append_poet_data(poet_data: list[pd.DataFrame]):
     """Input dataframe array, merge dataframes together"""
 
     try:

@@ -16,6 +16,9 @@ def search_films(film: str) -> pd.DataFrame | str:
             }
         )
 
+        # if nothing matches the search, this api will return a 200 code with an 
+        # error message in the json. so I'm checking for it and returning the 
+        # message to display on the frontend 
         if "Error" in data:
                 error_message = data["Error"]
                 raise ApiError(error_message)

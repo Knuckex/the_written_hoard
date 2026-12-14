@@ -3,6 +3,7 @@ import pandas as pd
 import json
 import base64
 import io
+import matplotlib.pyplot as plt
 
 from flask import Blueprint, render_template, request, current_app
 from datetime import datetime
@@ -53,41 +54,52 @@ def create_open_library_api_page():
 
 
 #region poetryDB
-@root_bp.route("/api/poetrydb")
+@root_bp.route("/api/poetrydb", methods=["GET", "POST"])
 def create_poetrydb_api_page():
 
-    response_list = None
+    form = PoetryDbForm()
+    form_error = ""
+    body_text = "placeholder"
+    response_list = list() 
     poem_count_chart = None
+    merged_responses = None
     
     try:
-        api_response_1 = search_poets("Emily Dickinson")
-        api_response_2 = search_poets("Adam Lindsay Gordon")
-        api_response_3 = search_poets("William Wordsworth")
-        response_list = [api_response_1, api_response_2, api_response_3]
+        if form.validate_on_submit():
+            for field in form:
+                #iterating through the form gets all fields not just inputs
+                #so filtering out unecessary ones
+                if field.type in ("CSRFTokenField", "SubmitField"):
+                    continue
+                #this will filter out blank fields
+                if field.data:
+                    api_response = search_poets(field.data)
+                    response_list.append(api_response)
 
+            if response_list:
+                    merged_responses = append_poet_data(response_list)
+                    
+                    if merged_responses is not None:
+                        poem_count_chart = create_bar_chart(merged_responses)
+            
+                    if poem_count_chart is not None:
+                        buf = io.BytesIO()
+                        poem_count_chart.savefig(buf, format="png")
+                        plt.close(poem_count_chart)
+                        poem_count_chart = base64.b64encode(buf.getvalue()).decode("ascii")        
     except ApiError as e:
-        print(e)
+            form_error = str(e)
 
-    if response_list is not None:
-        merged_responses = append_poet_data(response_list)
-        if merged_responses is not None:
-            poem_count_chart = create_bar_chart(merged_responses)
 
-        if poem_count_chart is not None:
-            buf = io.BytesIO()
-            poem_count_chart.savefig(buf, format="png")
-            poem_count_chart = base64.b64encode(buf.getvalue()).decode("ascii")
-
-        return render_template(
-            "poetrydb_api.html",
-            response=merged_responses,
-            title="Open Library",
-            chart = poem_count_chart
-        )
-    else:
-        return render_template(
-            "poetrydb_api.html"
+    return render_template(
+                "poetrydb_api.html",
+                title="Poetry DB API",
+                form_error= form_error,
+                form=form,
+                body = body_text,
+                chart = poem_count_chart
             )
+
 #endregion
 
 
@@ -106,16 +118,17 @@ def create_omdb_api_page():
         if search_term is not None:
             api_response = create_film_chart_data(search_term)
 
-            if type(api_response) == pd.DataFrame:
+            if type(api_response) == pd.DataFrame and api_response is not None:
                 ratings_bar_chart = create_rating_comparison(api_response)
                 buf = io.BytesIO()
                 ratings_bar_chart.savefig(buf, format="png")
+                plt.close(ratings_bar_chart)
                 chart_data = base64.b64encode(buf.getvalue()).decode("ascii")
                 body_text = "Results found, showing top 5 by rating"
 
-            elif type(api_response) == str:
+            elif type(api_response) == str and api_response is not None:
                 body_text = f"No results returned for {search_term}, we received \
-                    the following message {api_response}"
+                    the following message: {api_response}"
 
             else:
                 body_text = "No results returned"
