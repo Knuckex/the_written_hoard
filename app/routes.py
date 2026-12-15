@@ -15,6 +15,7 @@ from .services.apis.itunes import *
 from .services.apis.omdb import *
 from .services.apis.open_library import *
 from .services.apis.poetrydb import *
+from .services.apis.combined_api import *
 
 from .services.visualisation.omdb import *
 from .services.visualisation.open_library import *
@@ -216,6 +217,17 @@ def create_combined_api_page():
     form = CombinedApiForm()
     form_error = ""
     body_text = ""
+
+    if form.validate_on_submit:
+        search_term = form.name.data
+
+        if isinstance(search_term, str):
+            combined_data, missing_results = orchestrate_api_calls(search_term)
+
+            if combined_data.empty:
+                form_error = "No data returned"
+            else:
+                form_error = missing_results
 
     return render_template(
                 "combined_api.html",
