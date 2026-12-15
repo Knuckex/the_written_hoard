@@ -11,7 +11,7 @@ def search_podcasts(search_term: str) -> pd.DataFrame | None:
         current_app.config["ITUNES_SEARCH"],
         {
          "term": search_term,
-         "media": "podcasts",
+         "media": "podcast",
          "entity": "podcastEpisode"
         }
     )

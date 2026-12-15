@@ -91,9 +91,10 @@ the_written_hoard/
 
 ### Primary Flow
 
-The homepage contains forms that can be used to search the APIs.
-The routes.py file acts as an orchestrator, calling the api functions and then passing the parsed results into the visualisation functions.
-The visualisations ae passed back as figures, this is the recommended way of displaying matplotlib charts in flask applications. The end result is that the visualisations are displayed as images. 
+The various pages in the api section contains forms that are used to hit the APIs.
+The routes.py file acts as an orchestrator, calling the api functions and then passing the parsed results into the visualisation functions. The api calls are inside `app/services/apis/`.
+The visualisations are constructed inside `app/services/visualisation` are passed back as figures, this is the recommended way of displaying matplotlib charts in flask applications. The end result is that the visualisations are displayed as images. 
+Data parsing is done in both the api and visualisation files, mainly using pandas.
 
 ---
 
@@ -115,7 +116,7 @@ The only difference between the repo and my submission should be that my submitt
 
 Open the project in the IDE/code editor of your choice.
 
-Open a terminal in the root of the repo.
+Open a cmd terminal in the root of the repo.
 
 **Install Packages**
 `python -m pip install -r requirements.txt`
@@ -123,40 +124,71 @@ Open a terminal in the root of the repo.
 **Run the application**
 `python -m flask run`
 
-Visit: TODO
+For me the site runs on http://127.0.0.1:5000/ but it should say in your terminal
 
 ---
 
-## APIs 
----
+## 3rd Party APIs 
+| API | Used for | Key needed |
+|-----|----------|------------|
+| [iTunes Search](#itunes-search-api) | Podcast episode search | No |
+| [OMDb](#omdb-api) | Film and TV search | Yes |
+| [Open Library](#open-library-api) | Author search | No |
+| [PoetryDB](#poetrydb-api) | Poet search | No |
+
+All calls go through a shared `ApiClient` class (`[app/services/api_client.py]`), which sends GET requests and expects JSON. Requests time out after 3 seconds and are retried up to 3 times, with increasing delays, on connection errors or status codes 429, 500, 502, 503 and 504. If a request still fails, a message is displayed on the frontend. In case of a more fundamental error, try/catch blocks should mean that the error is printed to the console. 
+
+Base URLs and paths are set in `.env`:
 
 ### PoetryDb
-https://github.com/thundercomb/poetrydb/blob/main/README.md
+Looks up poet biographies for the poetrydb_api.html page. [Official docs](https://github.com/thundercomb/poetrydb#readme)
 
-Accesses a database of poets and poetry. Selection is more limited than I hoped, seems to be maintained by an individual.
-Our use case is to search poet information rather than individual poems. 
+- **Authentication:** none
+- **Used in:** `search_poets()` in `[app/services/apis/poetrydb.py]`
+- **Rate limit:** none documented
+- **Attribution:** data from [PoetryDB](https://poetrydb.org), licensed under CC BY 4.0
 
-The call is made via a simple uri path, no api key required. I can't see anything mentioning usage limits, though this application is only making a several calls per minute at most.
+| Method | Endpoint | Parameters | Purpose |
+|--------|----------|------------|---------|
+| GET | `/author/{name}/info` | `name` | Get biographies of matching poets |
 
 ### Itunes
-https://performance-partners.apple.com/search-api#//apple_ref/doc/uid/TP40017632-CH5-SW1
+Searches podcast episodes for the itunes_api.html + combined_api.html page. [Official docs](https://performance-partners.apple.com/search-api)
 
-This one also doesn't need an api key, though it is a query string rather than a simple path. 
-We use it purely for a podcast search. Searching the episode title as this seems to return more relevant results. 
+- **Authentication:** none
+- **Used in:** `search_podcasts()` in `[app/services/apis/itunes.py]`
+- **Rate limit:** approximately 20 calls per minute
+
+| Method | Endpoint | Parameters | Purpose |
+|--------|----------|------------|---------|
+| GET | `/search` | `term`, `media=podcast`, `entity=podcastEpisode` | Search podcast episodes |
+
 
 ### OMDB
-https://www.omdbapi.com/
+Searches films and TV shows for the omdb_api.html page. [Official docs](https://www.omdbapi.com)
 
-Our use case is to do a search by film titles, and then to pull out specific information on the top 5 results.
+- **Authentication:** API key, set as `OMDB_API_KEY` in `.env`
+- **Used in:** `search_films()` in `[app/services/apis/omdb.py]`
+- **Rate limit:** 1,000 requests per day on the free tier
+- **Attribution:** data from OMDb, licensed under CC BY-NC 4.0 (non-commercial use only)
+
+| Method | Endpoint | Parameters | Purpose |
+|--------|----------|------------|---------|
+| GET | `/` | `s`, `apikey` | Search films and TV shows by title |
 
 ### Open Library
-https://openlibrary.org/developers/api?ref=public-apis
+Searches authors for the open_library_api.html + combined_api.html page. [Official docs](https://openlibrary.org/developers/api)
 
-Open library gives better information than google books api for our purposes. I have registered my application and included the name in the user-agent header however, I would expect the usage rate is still limited to 1 request per second as I don't include my contact information in the request header.
+- **Authentication:** none
+- **Used in:** `search_authors()` in `[app/services/apis/open_library.py]`
+- **Rate limit:** 1 request per second, or 3 per second with an identifying `User-Agent` header
 
-Our use case is to search for an author. The author search returns potentially multiple results, we take the top result and assume it is correct.
+| Method | Endpoint | Parameters | Purpose |
+|--------|----------|------------|---------|
+| GET | `/search/authors.json` | `q` | Search authors by name |
 
 ### Combined APIs
-
+Searches authors, poets, and podcast episodes using the above apis. 
+Used in `[app/services/apis/combined_api.py]` for combined_api.html
 ---
 

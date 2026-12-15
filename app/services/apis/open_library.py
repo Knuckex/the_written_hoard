@@ -30,16 +30,3 @@ def search_authors(author: str) -> pd.DataFrame | str:
                         ]]
 
     return author_data
-
-
-def get_author(author_id: str):
-    """Input author id, return author information in json"""
-    
-    api = current_app.extensions["open_library_api"]
-    data = api.get_json(
-        f"{current_app.config["OPEN_LIBRARY_AUTHOR_GET_URL"]}/{author_id}.json")
-
-
-
-def search_site():
-    """Search open library based on provided parameters"""
