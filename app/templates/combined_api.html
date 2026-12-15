@@ -1,0 +1,16 @@
+{% extends "master.html" %}
+{% from 'bootstrap4/form.html' import render_form %}
+
+{% block content %}
+    <section id="main" class="body-content">
+        <h3>{{ title }}</h3>
+        
+        <p class="bs-danger-text-emphasis"> {{ form_error }}</p>
+        <p>{{ render_form(form) }}</p>
+        <p>{{ body }}</p>    
+        
+        <img src="data:image/png;base64,{{ chart }}" 
+            alt="Author ratings breakdown as a chart" 
+            hidden={{ hide_chart }}></img>
+    </section>
+{% endblock %}

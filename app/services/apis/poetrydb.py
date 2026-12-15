@@ -10,11 +10,13 @@ def search_poets(poet: str) -> pd.DataFrame | str:
     )
 
     #this api also returns an error wrapped in a 200 code, 
-    # should only really need a 404 error. I'll revisit and add server errors if
-    # I have time.
     if "status" in data:
         if data["status"] == "404":
             return f"{poet} Not Found"
+        elif data["status"].startswith("4"):
+            return f"error code {data["status"]} returned"
+        elif data["status"].startswith("5"):
+            return f"server error {data["status"]} returned"
 
     df = pd.DataFrame(data)
 

@@ -24,6 +24,7 @@ from .forms.ItunesForm import ItunesForm
 from .forms.OmdbForm import OmdbForm
 from .forms.OpenLibraryForm import OpenLibraryForm
 from .forms.PoetryDbForm import PoetryDbForm
+from .forms.CombinedApiForm import CombinedApiForm
 
 root_bp = Blueprint("root", __name__)
 
@@ -207,3 +208,20 @@ def create_itunes_api_page():
             body=body_text,
             )
 #endregion
+
+#region Combined API
+@root_bp.route("/api/combined_api", methods=["GET", "POST"])
+def create_combined_api_page():
+
+    form = CombinedApiForm()
+    form_error = ""
+    body_text = ""
+
+    return render_template(
+                "combined_api.html",
+                title="Combined API Search",
+                form=form,
+                form_error=form_error,
+                body=body_text,
+                )
+    #endregion
