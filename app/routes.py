@@ -234,7 +234,8 @@ def create_combined_api_page():
                 buf = io.BytesIO()
                 chart.savefig(buf, format="png")
                 plt.close(chart)
-
+                chart = base64.b64encode(buf.getvalue()).decode("ascii")
+                
     return render_template(
                 "combined_api.html",
                 title="Combined API Search",

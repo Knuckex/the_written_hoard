@@ -1,5 +1,6 @@
 import pandas as pd
 import matplotlib.pyplot as plt
+import numpy as np
 
 from matplotlib.figure import Figure
 
@@ -12,9 +13,12 @@ def create_combined_chart(api_results: pd.DataFrame) -> Figure:
     fig = Figure()
     ax = fig.subplots()
 
-    ax.plot(kind='barh')
-    ax.set_xticklabels(data_to_display.values, fontsize=9)
-    ax.set_ylabel("Count")
+    x = data_to_display.index
+    y = data_to_display.values
+    y = np.asarray(y)
+
+    ax.set_xticklabels(labels=x, rotation=10, fontsize=8)
+    ax.bar(x=x, height=y)
     ax.set_title("Output by Medium")
 
     return fig

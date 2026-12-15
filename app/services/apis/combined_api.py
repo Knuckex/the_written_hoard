@@ -43,10 +43,10 @@ def orchestrate_api_calls(search_term: str) -> tuple[pd.DataFrame, str]:
             missing_results += f"No podcasts found."        
 
         combined_data = {
-            "Poems": poem_count,
-            "Books": book_count,
-            "Podcast Appearances": total_podcasts,
-            "Podcast Series Appearances": unique_podcasts
+            "Poems": pd.Series([poem_count]),
+            "Books": pd.Series([book_count]),
+            "Total Podcasts": pd.Series([total_podcasts]),
+            "Podcast Series": pd.Series([unique_podcasts])
         }
         output_dataframe = pd.DataFrame(combined_data)
     
