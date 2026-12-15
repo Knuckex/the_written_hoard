@@ -92,8 +92,8 @@ the_written_hoard/
 ### Primary Flow
 
 The various pages in the api section contains forms that are used to hit the APIs.
-The routes.py file acts as an orchestrator, calling the api functions and then passing the parsed results into the visualisation functions. The api calls are inside `app/services/apis/`.
-The visualisations are constructed inside `app/services/visualisation` are passed back as figures, this is the recommended way of displaying matplotlib charts in flask applications. The end result is that the visualisations are displayed as images. 
+The routes.py file acts as an orchestrator, calling the api functions and then passing the parsed results into the visualisation functions. The api calls are inside `[app/services/apis/]`.
+The visualisations are constructed inside `[app/services/visualisation/]` are passed back as figures, this is the recommended way of displaying matplotlib charts in flask applications. The end result is that the visualisations are displayed as images. 
 Data parsing is done in both the api and visualisation files, mainly using pandas.
 
 ---
@@ -141,7 +141,7 @@ All calls go through a shared `ApiClient` class (`[app/services/api_client.py]`)
 Base URLs and paths are set in `.env`:
 
 ### PoetryDb
-Looks up poet biographies for the poetrydb_api.html page. [Official docs](https://github.com/thundercomb/poetrydb#readme)
+Looks up poet biographies for the `[app/templates/poetrydb_api.html] + `[app/templates/combined_api.html]` pages`. [Official docs](https://github.com/thundercomb/poetrydb#readme)
 
 - **Authentication:** none
 - **Used in:** `search_poets()` in `[app/services/apis/poetrydb.py]`
@@ -153,7 +153,7 @@ Looks up poet biographies for the poetrydb_api.html page. [Official docs](https:
 | GET | `/author/{name}/info` | `name` | Get biographies of matching poets |
 
 ### Itunes
-Searches podcast episodes for the itunes_api.html + combined_api.html page. [Official docs](https://performance-partners.apple.com/search-api)
+Searches podcast episodes for the `[app/templates/itunes_api.html]` + `[app/templates/combined_api.html]` pages. [Official docs](https://performance-partners.apple.com/search-api)
 
 - **Authentication:** none
 - **Used in:** `search_podcasts()` in `[app/services/apis/itunes.py]`
@@ -165,7 +165,7 @@ Searches podcast episodes for the itunes_api.html + combined_api.html page. [Off
 
 
 ### OMDB
-Searches films and TV shows for the omdb_api.html page. [Official docs](https://www.omdbapi.com)
+Searches films and TV shows for the `[app/templates/omdb_api.html]` page. [Official docs](https://www.omdbapi.com)
 
 - **Authentication:** API key, set as `OMDB_API_KEY` in `.env`
 - **Used in:** `search_films()` in `[app/services/apis/omdb.py]`
@@ -177,7 +177,7 @@ Searches films and TV shows for the omdb_api.html page. [Official docs](https://
 | GET | `/` | `s`, `apikey` | Search films and TV shows by title |
 
 ### Open Library
-Searches authors for the open_library_api.html + combined_api.html page. [Official docs](https://openlibrary.org/developers/api)
+Searches authors for the `[app/templates/open_library_api.html]` + `[app/templates/combined_api.html]` pages. [Official docs](https://openlibrary.org/developers/api)
 
 - **Authentication:** none
 - **Used in:** `search_authors()` in `[app/services/apis/open_library.py]`
@@ -188,6 +188,7 @@ Searches authors for the open_library_api.html + combined_api.html page. [Offici
 | GET | `/search/authors.json` | `q` | Search authors by name |
 
 ### Combined APIs
+
 Searches authors, poets, and podcast episodes using the above apis. 
 Used in `[app/services/apis/combined_api.py]` for combined_api.html
 ---
