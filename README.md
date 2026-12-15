@@ -32,8 +32,46 @@ The Written Hoard is proof of concept website designed to assist users within th
 ---
 
 ## Repository Structure
-
-TODO
+```
+the_written_hoard/
+|-- app
+|   |-- forms
+|   |   |-- CombinedApiForm.py
+|   |   |-- ItunesForm.py
+|   |   |-- OmdbForm.py
+|   |   |-- OpenLibraryForm.py
+|   |   \-- PoetryDbForm.py
+|   |-- services
+|   |   |-- apis
+|   |   |   |-- ApiClient.py
+|   |   |   |-- combined_api.py
+|   |   |   |-- itunes.py
+|   |   |   |-- omdb.py
+|   |   |   |-- open_library.py
+|   |   |   \-- poetrydb.py
+|   |   \-- visualisation
+|   |       |-- combined_api.py
+|   |       |-- omdb.py
+|   |       |-- open_library.py
+|   |       \-- poetrydb.py
+|   |-- static
+|   |   \-- site.css
+|   |-- templates
+|   |   |-- combined_api.html
+|   |   |-- home.html
+|   |   |-- itunes_api.html
+|   |   |-- master.html
+|   |   |-- omdb_api.html
+|   |   |-- open_library_api.html
+|   |   \-- poetrydb_api.html
+|   |-- __init__.py
+|   \-- routes.py
+|-- .env
+|-- .gitignore
+|-- config.py
+|-- README.md
+\-- run.py
+```
 ---
 
 ## Architecture Overview
@@ -60,7 +98,7 @@ The visualisations ae passed back as figures, this is the recommended way of dis
 ---
 
 ## Quickstart
----
+
 ### Context
 I will write this quickstart in a way that is relevant to this particular scenario, i.e. a coursework application where the files are provided via a submission. 
 I have used github as source control, the repo is here: https://github.com/Knuckex/the_written_hoard
