@@ -20,6 +20,7 @@ from .services.apis.combined_api import *
 from .services.visualisation.omdb import *
 from .services.visualisation.open_library import *
 from .services.visualisation.poetrydb import *
+from .services.visualisation.combined_api import *
 
 from .forms.ItunesForm import ItunesForm
 from .forms.OmdbForm import OmdbForm
@@ -217,6 +218,7 @@ def create_combined_api_page():
     form = CombinedApiForm()
     form_error = ""
     body_text = ""
+    chart = None
 
     if form.validate_on_submit:
         search_term = form.name.data
@@ -228,6 +230,10 @@ def create_combined_api_page():
                 form_error = "No data returned"
             else:
                 form_error = missing_results
+                chart = create_combined_chart(combined_data)
+                buf = io.BytesIO()
+                chart.savefig(buf, format="png")
+                plt.close(chart)
 
     return render_template(
                 "combined_api.html",
@@ -235,5 +241,6 @@ def create_combined_api_page():
                 form=form,
                 form_error=form_error,
                 body=body_text,
+                chart=chart
                 )
     #endregion
