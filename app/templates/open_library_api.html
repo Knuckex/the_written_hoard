@@ -4,6 +4,15 @@
 {% block content %}
     <section id="main" class="body-content">
         <h3>{{ title }}</h3>
+        
+        <p>
+            I chose the open library API as it offered more flexibility in the requests than Google Books.<br>
+            The process for this one is to search an author, in the response body 
+            we assume the top result is correct. The next step is then to put the top result into a dataframe,
+            and create a piechart that shows a breakdown of ratings of their work. 
+            I'm not sure what the ratings are based on, couldn't see in the docs.
+        </p>
+
         <p>{{ body }}</p> 
 
         <p class="bs-danger-text-emphasis"> {{ form_error }}</p>

@@ -5,6 +5,15 @@
     <section id="main" class="body-content">
         <h3>{{ title }}</h3>
         
+        <p>
+            This page uses the Itunes API to search for podcast appearances.<br>
+            Specifically, we hit the general search api and specify that we only want podcasts.
+            We then do a length check to get a total row count, and a unique collection check 
+            to see the number of different podcast channels they've appeared on. <br>
+            The results are automatically paginated, I have not done anything with that
+             so our maximum response length will be 50.
+        </p>
+
         <p class="bs-danger-text-emphasis"> {{ form_error }}</p>
         <p>{{ render_form(form) }}</p>
         <p>{{ body }}</p>    

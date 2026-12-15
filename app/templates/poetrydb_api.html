@@ -4,6 +4,16 @@
 {% block content %}
     <section id="main" class="body-content">
         <h3>{{ title }}</h3>
+
+        <p>
+            The poetrydb API allows us to query a database of poets, it seems to be a solo project. 
+            Unfortunately the database doesn't seem to be the most extensive, pretty much no modern poets.<br>
+            The way this one works is that we send 3 seperate requests for the poets, 
+            gather the information and combine the 3 responses into a single dataframe.<br>
+            The results are then displayed as a bar chart comparing the each poets total number of works.<br>
+            As I said the database isn't great so you might end up with some strange totals.
+        </p>
+
         <p>{{ body }}</p> 
 
         <p class="bs-danger-text-emphasis"> {{ form_error }}</p>

@@ -81,7 +81,7 @@ def create_poetrydb_api_page():
     form = PoetryDbForm()
     form_error = ""
     body_text = "Please enter 3 poets. Suggested search: Emily Dickinson, \
-            Adam Lindsay Gordon, William Wordsworth. \n\
+            John Keats, Percy Bysshe Shelley. \n\
         For an incorrect search just change a letter, this api is just a \
             simple path e.g. /author/Dickinson/info"
     response_list = list() 
@@ -180,7 +180,8 @@ def create_itunes_api_page():
     form = ItunesForm()
     name = ""
     form_error = ""
-    body_text = "Suggested search: Eric Trexler"
+    body_text = "Suggested search: Eric Trexler.\n " \
+    "Suggested incorrect search: random letters"
 
 
     if form.validate_on_submit:

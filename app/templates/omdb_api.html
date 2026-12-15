@@ -5,6 +5,14 @@
     <section id="main" class="body-content">
         <h3>{{ title }}</h3>
 
+        <p>
+            This page uses the OMDB API, basically a free copy of IMDB. 
+            Unfortunately it's pretty limited in that we can only search film titles.<br>
+            The code for this one is as follows, hit the API, get a response back which will include our search results.<br> 
+            We then put the results into a dataframe with our desired columns. 
+            Then present the top 5 in a bar chart, ordered by IMDB rating
+        </p>
+
         <p class="bs-danger-text-emphasis"> {{ form_error }}</p>
         <p>{{ render_form(form) }}</p>
         <p>{{ body }}</p>    

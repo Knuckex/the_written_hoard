@@ -27,14 +27,6 @@ def search_poets(poet: str) -> pd.DataFrame | str:
     
     return poet_data
 
-def search_poem(title: str):
-    """Input title, parse json response and return poem"""
-
-    api = current_app.extensions["poetrydb_api"]
-    data = api.get_json(
-        f"{current_app.config["POETRYDB_TITLE_SEARCH"]}/{title}"
-    )
-
 
 def append_poet_data(poet_data: list[pd.DataFrame]):
     """Input dataframe array, merge dataframes together"""

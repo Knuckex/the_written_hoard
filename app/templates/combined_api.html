@@ -5,6 +5,14 @@
     <section id="main" class="body-content">
         <h3>{{ title }}</h3>
         
+        <p>
+            The combined API is what it sounds like, we take a single search and use it in requests across 3 APIs. <br>
+            Conceptually this project was supposed to be about searching for people, so I have excluded the omdb API, as it only searches by film title. <br>
+            The flow looks like this, take the search term and hit the Itunes podcast search, the poetrydb author search, and the open library author search. 
+            Then combine the results into a single row dataframe, and visualise the various totals in a bar chart.
+        </p>
+
+
         <p class="bs-danger-text-emphasis"> {{ form_error }}</p>
         <p>{{ render_form(form) }}</p>
         <p>{{ body }}</p>    
