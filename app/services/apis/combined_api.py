@@ -10,44 +10,48 @@ def orchestrate_api_calls(search_term: str) -> tuple[pd.DataFrame, str]:
     missing_results = ""
     poem_count = 0
     book_count = 0
+    output_dataframe = pd.DataFrame()
 
-    #the omdb api unfortunately only searches by film title, so leaving it out here.
-    poetrydb_response = call_poetrydb_api(search_term)
+    try:
+        #the omdb api unfortunately only searches by film title, so leaving it out here.
+        poetrydb_response = call_poetrydb_api(search_term)
 
-    #just learned about the isinstance function :)
-    if isinstance(poetrydb_response, str):
-        poem_count = 0
-        missing_results += f"No poems found.\n"
-    if isinstance(poetrydb_response, pd.DataFrame):
-        poem_count = poetrydb_response.iloc[0]
-        poem_count = int(poem_count["poem_count"])
-        if poem_count == 0:
-           missing_results += f"No poems found.\n" 
+        #just learned about the isinstance function :)
+        if isinstance(poetrydb_response, str):
+            poem_count = 0
+            missing_results += f"No poems found.\n"
+        if isinstance(poetrydb_response, pd.DataFrame):
+            poem_count = poetrydb_response.iloc[0]
+            poem_count = int(poem_count["poem_count"])
+            if poem_count == 0:
+                missing_results += f"No poems found.\n" 
 
-    open_library_response = call_open_library_api(search_term)
+        open_library_response = call_open_library_api(search_term)
 
-    if isinstance(open_library_response, str):
-        book_count = 0
-        missing_results += f"No books found.\n"
-    if isinstance(open_library_response, pd.DataFrame):
-        book_count = open_library_response.iloc[0]
-        book_count = int(book_count["work_count"])
-        if book_count == 0:
+        if isinstance(open_library_response, str):
+            book_count = 0
             missing_results += f"No books found.\n"
+        if isinstance(open_library_response, pd.DataFrame):
+            book_count = open_library_response.iloc[0]
+            book_count = int(book_count["work_count"])
+            if book_count == 0:
+                missing_results += f"No books found.\n"
 
-    total_podcasts, unique_podcasts = call_itunes_api(search_term)
+        total_podcasts, unique_podcasts = call_itunes_api(search_term)
 
-    if total_podcasts == 0:
-        missing_results += f"No podcasts found."        
+        if total_podcasts == 0:
+            missing_results += f"No podcasts found."        
 
-    combined_data = {
-        "Name": search_term,
-        "Poems": poem_count,
-        "Books": book_count,
-        "Podcast Appearances": total_podcasts,
-        "Podcast Series Appearances": unique_podcasts
-    }
-    output_dataframe = pd.DataFrame(combined_data)
+        combined_data = {
+            "Poems": poem_count,
+            "Books": book_count,
+            "Podcast Appearances": total_podcasts,
+            "Podcast Series Appearances": unique_podcasts
+        }
+        output_dataframe = pd.DataFrame(combined_data)
+    
+    except Exception as e:
+        print(str(e))
 
     return output_dataframe, missing_results
 
