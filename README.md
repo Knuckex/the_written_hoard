@@ -119,9 +119,11 @@ Open the project in the IDE/code editor of your choice.
 Open a cmd terminal in the root of the repo.
 
 **Install Packages**
+The .venv folder is included here in the submission as well but you can also install the necessary packages manually:
 `python -m pip install -r requirements.txt`
 
 **Run the application**
+Instructions for a command prompt terminal:  
 `python -m flask run`
 
 For me the site runs on http://127.0.0.1:5000/ but it should say in your terminal
